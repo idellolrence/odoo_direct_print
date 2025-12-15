@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, api
+from odoo.exceptions import UserError
+
+class ProductLabelLayout(models.TransientModel):
+    _inherit = 'product.label.layout'
+
+    @api.model
+    def get_report_html(self, wizard_id):
+        """
+        This method is called from JavaScript. It renders the QWeb report
+        for the given wizard data and returns it as an HTML string.
+        """
+        if not wizard_id:
+            return ""
+
+        # Get the wizard record
+        wizard = self.env['product.label.layout'].browse(wizard_id)
+
+        # Get the report action dictionary
+        report_action = wizard.process()
+
+        report_name = report_action.get('report_name')
+        data = report_action.get('data')
+        docids = [int(p) for p in data.get('quantity_by_product', {}).keys()] if data and data.get('quantity_by_product') else []
+
+        if not report_name:
+            return ""
+        
+        if not docids:
+            raise UserError("No products selected for printing.")
+
+        # Add a special key to the data dictionary to identify direct print flow
+        if data:
+            data['is_direct_print'] = True
+
+        # Render the QWeb report to an HTML string
+        report = self.env['ir.actions.report']._get_report_from_name(report_name)
+        html_content, _ = report._render_qweb_html(report.id, docids, data=data)
+        return html_content.decode('utf-8')

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_client_direct_print_invoice" model="ir.actions.client">
+            <field name="name">Direct Print Invoice</field>
+            <field name="tag">direct_print_invoice.action</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

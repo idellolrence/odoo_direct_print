@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_product_label_thermal_print_override" inherit_id="product.report_simple_label2x7">
+            <!-- Override the main label container to remove fixed width -->
+            <xpath expr="//div[hasclass('o_label_full')]" position="attributes">
+                <attribute name="style">
+                    width: 170mm !important;
+                    height: 70mm !important;
+                    box-sizing: border-box; /* Ensure padding/border are included in width */
+                    margin: 0 auto; /* Center the label */
+                </attribute>
+            </xpath>
+            <!-- Override barcode image style to be flexible -->
+            <xpath expr="//div[@t-out='barcode']" position="attributes">
+                <attribute name="t-options">
+                    {'widget': 'barcode', 'symbology': 'auto', 'img_style': 'width:100%; height:auto;'}
+                </attribute>
+                <attribute name="style">
+                    max-width: 45mm !important; /* Forces barcode to be narrower than the paper */
+                    margin-left: auto !important; 
+                    margin-right: auto !important; /* Centers it */
+                    overflow: hidden;
+                </attribute>
+            </xpath>
+            <!-- Add a style block for general resets and ensuring fluid layout -->
+            <xpath expr="//div[hasclass('o_label_full')]" position="before">
+                <style>
+                    body, html {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        max-width: unset !important;
+                        overflow: hidden; /* Prevent body overflow scrollbars */
+                    }
+                    .page {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        max-width: unset !important;
+                        box-sizing: border-box;
+                    }
+                    .o_label_sheet {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        max-width: unset !important;
+                        box-sizing: border-box;
+                    }
+                    .o_label_full {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        min-width: unset !important;
+                        max-width: unset !important;
+                        height: auto !important;
+                        min-height: unset !important;
+                        max-height: unset !important;
+                        box-sizing: border-box;
+                        display: block; /* Ensure it behaves as a block element */
+                    }
+                    .o_label_left_column, .o_label_data {
+                        float: none !important; /* Remove any floating that might constrain width */
+                        width: 100% !important;
+                        box-sizing: border-box;
+                        text-align: center !important; /* Center content in columns */
+                    }
+                    .o_label_name, .o_label_extra_data, .o_label_price {
+                        display: block !important;
+                        width: 100% !important;
+                        box-sizing: border-box;
+                        text-align: center !important;
+                        white-space: normal !important; /* Allow text to wrap */
+                    }
+                    .o_label_small_barcode {
+                        width: 100% !important;
+                        text-align: center !important;
+                    }
+                    .o_label_small_barcode img {
+                        max-width: 100% !important;
+                        height: auto !important;
+                    }
+                </style>
+            </xpath>
+        </template>
+    </data>
+</odoo>

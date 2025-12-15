@@ -1,0 +1,33 @@
+schema: 1
+story: "1.1"
+story_title: "Securely Connect TikTok Shop Account - Brownfield Addition"
+gate: CONCERNS
+status_reason: "The implementation has two security vulnerabilities: credentials are stored in plain text in the database, and the OAuth flow uses a predictable `state` parameter, creating a potential CSRF risk."
+reviewer: "Quinn (Test Architect)"
+updated: "2025-12-02T16:01:00Z"
+waiver: { active: false }
+top_issues:
+  - id: "SEC-001"
+    severity: high
+    finding: "Credentials (app_secret, access_token, refresh_token) are stored in plain text in the database."
+    suggested_action: "At a minimum, add `password=True` to the model fields. For higher security, use an external vault or a module like `lockbox`."
+    refs: ["tiktok_shop_connector/addons/tiktok_shop_connector/models/tiktok_shop_instance.py"]
+  - id: "SEC-002"
+    severity: medium
+    finding: "OAuth 'state' parameter is predictable (the database ID), making the callback potentially vulnerable to CSRF."
+    suggested_action: "Replace the state with a randomly generated, short-lived token that is stored and verified upon callback."
+    refs: ["tiktok_shop_connector/addons/tiktok_shop_connector/controllers/main.py"]
+nfr_validation:
+  security: { status: CONCERNS, notes: "Plain-text credential storage and predictable OAuth state parameter." }
+  performance: { status: PASS, notes: "" }
+  reliability: { status: PASS, notes: "" }
+  maintainability: { status: PASS, notes: "" }
+recommendations:
+  immediate:
+    - action: "Address plain-text storage of credentials. Add `password=True` to sensitive fields."
+      refs: ["tiktok_shop_connector/addons/tiktok_shop_connector/models/tiktok_shop_instance.py"]
+    - action: "Strengthen CSRF protection by using a random, non-guessable 'state' parameter in the OAuth flow."
+      refs: ["tiktok_shop_connector/addons/tiktok_shop_connector/controllers/main.py"]
+  future:
+    - action: "Consider evaluating a more robust encryption method for secrets at rest, such as using an external vault."
+      refs: []

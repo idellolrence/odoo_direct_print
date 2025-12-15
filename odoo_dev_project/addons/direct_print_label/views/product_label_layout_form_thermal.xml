@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_label_layout_form_thermal_format" model="ir.ui.view">
+            <field name="name">product.label.layout.form.thermal.format</field>
+            <field name="model">product.label.layout</field>
+            <field name="inherit_id" ref="product.product_label_layout_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='print_format']" position="after">
+                    <!-- The print_format field is a selection. To add a new option,
+                         we don't directly inherit and add to the selection.
+                         Instead, we need to create a Python method to handle the new format,
+                         and present it as a new choice in the UI.
+                         A cleaner way to handle this without directly modifying the base field
+                         in XML is to let the Python `process` method handle a new selection
+                         which will be dynamically added in a later step if needed, or by
+                         overriding the `print_format` field in Python to extend the selection.
+
+                         For now, we will assume the Python code will handle the new format selection
+                         and simply use the existing print_format field for the new value.
+                    -->
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

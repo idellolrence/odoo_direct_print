@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Override common label templates to hide price -->
+        <template id="report_productlabel_price_hide" inherit_id="product.report_productlabel">
+            <xpath expr="//t[@t-if='columns and rows']" position="before">
+                <style>
+                    .o_label_price,
+                    .o_label_price_medium,
+                    .o_label_price_small {
+                        display: none !important;
+                    }
+                </style>
+            </xpath>
+        </template>
+
+        <!-- Override dymo label template to hide price -->
+        <template id="report_productlabel_dymo_price_hide" inherit_id="product.report_productlabel_dymo">
+            <xpath expr="//t[@t-set='barcode_size']" position="before">
+                <style>
+                    .o_label_price,
+                    .o_label_price_medium,
+                    .o_label_price_small {
+                        display: none !important;
+                    }
+                </style>
+            </xpath>
+        </template>
+    </data>
+</odoo>

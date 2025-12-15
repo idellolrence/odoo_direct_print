@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_label_layout_form_direct_print" model="ir.ui.view">
+            <field name="name">product.label.layout.form.direct.print</field>
+            <field name="model">product.label.layout</field>
+            <field name="inherit_id" ref="product.product_label_layout_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='process']" position="before">
+                    <!-- The Direct Print button will be added in a separate view -->
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

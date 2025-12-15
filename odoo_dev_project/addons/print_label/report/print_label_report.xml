@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- QWeb Report Template -->
+        <template id="report_print_label_template">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-foreach="docs" t-as="doc">
+                            <h3>Label Details</h3>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th style="width: 100px;">Name</th>
+                                    <td><span t-field="doc.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Barcode</th>
+                                    <td>
+                                        <t t-if="doc.barcode">
+                                            <img t-att-src="'/report/barcode/%s/%s?width=%s&amp;height=%s' % ('Code128', doc.barcode, 600, 100)" style="width:100%;max-height:40px;" alt="Barcode"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- If printing multiple records, this adds a page break. Remove if not needed. -->
+                            <t t-if="not doc_last">
+                                <p style="page-break-before: always;"/>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <!-- Report Action -->
+        <record id="action_report_print_label" model="ir.actions.report">
+            <field name="name">Print Label</field>
+            <field name="model">print.label</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">print_label.report_print_label_template</field>
+            <field name="report_file">print_label.report_print_label_template</field>
+        </record>
+
+        <!-- Client Action for Direct Print -->
+        <record id="action_client_direct_print" model="ir.actions.client">
+            <field name="name">Print Label Directly</field>
+            <field name="tag">print_label.action_direct_print</field>
+        </record>
+    </data>
+</odoo>
