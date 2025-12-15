@@ -31,11 +31,16 @@ class ProductLabelLayout(models.TransientModel):
         if not docids:
             raise UserError("No products selected for printing.")
 
-        # Convert integer keys in quantity_by_product to strings, as expected by _prepare_data in odoo/addons/product/report/product_label_report.py
+        # Convert integer keys in quantity_by_product to strings
         if data and 'quantity_by_product' in data:
             data['quantity_by_product'] = {str(k): v for k, v in data['quantity_by_product'].items()}
 
         # Render the QWeb report to an HTML string
         report = self.env['ir.actions.report']._get_report_from_name(report_name)
-        html_content, _ = report._render_qweb_html(report_name, docids, data=data)
+        html_content = report._render_qweb_html(report_name, docids, data=data)
+        
+        # _render_qweb_html can return a tuple (body, assets) or just the body
+        if isinstance(html_content, (list, tuple)):
+            html_content = html_content[0]
+
         return html_content.decode('utf-8')

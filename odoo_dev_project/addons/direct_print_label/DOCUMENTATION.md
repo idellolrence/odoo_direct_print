@@ -50,3 +50,62 @@ The `direct_print_label` module consists of the following key files, separating 
 *   `views/product_label_price_hide.xml`: **Label Template Modification**. This XML file inherits from Odoo's default label report templates to inject CSS that hides the price from being displayed on the final printed label.
 
 *   `static/src/js/direct_print_label.js`: **Frontend Logic**. This JavaScript file contains the code that runs in the browser when the "Direct Print" button is clicked. It calls the backend Python method to get the label HTML, opens a new browser window, injects the HTML and print-specific CSS, and finally triggers the browser's print dialog.
+
+## 5. Customization
+
+The layout and dimensions for labels printed via the "Direct Print" button (specifically for Dymo and ZPL layouts) are controlled entirely by CSS within a single file.
+
+**File to Edit:** `static/src/js/direct_print_label.js`
+
+Inside this file, you will find a `<style>` block that contains all the relevant rules.
+
+### IMPORTANT: Browser Print Settings
+
+For the layout to work correctly, you **must** set the **Margins** to **'None'** in your browser's print dialog window. This setting is usually found under a "More settings" or "Advanced" section. Failure to do so will result in incorrect margins and a misaligned label.
+
+### Modifying Label Size
+
+To change the overall size of the label to match your sticker paper, modify the `width` and `height` properties of the `.o_label_sheet.o_label_dymo` rule.
+
+```css
+/* === HOW TO CUSTOMIZE LABEL SIZE === */
+/* Modify the width and height properties below. */
+.o_label_sheet.o_label_dymo {
+    width: 30mm;
+    height: 20mm;
+    padding: 1mm !important; /* Internal spacing */
+    /* ... other properties ... */
+}
+```
+
+### Modifying Barcode Size
+
+To change the dimensions of the barcode, modify the `width` and `height` properties of the barcode rule.
+
+```css
+/* === HOW TO CUSTOMIZE BARCODE SIZE === */
+/* Modify the width and height properties below. */
+.o_label_small_barcode [data-widget='barcode'] > svg,
+.o_label_small_barcode [data-widget='barcode'] > img {
+    width: 24mm !important;
+    height: 6mm !important;
+    /* ... other properties ... */
+}
+```
+
+### Modifying Text Size
+
+To change the font size for the product name and other text fields, modify the `font-size` properties for the relevant classes.
+
+```css
+/* === HOW TO CUSTOMIZE TEXT SIZE === */
+/* Modify the font-size properties for the elements below. */
+.o_label_name {
+    font-size: 8pt;
+    line-height: 1.1;
+}
+.o_label_left_column {
+    font-size: 7pt;
+}
+```
+
