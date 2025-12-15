@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_productlabel_dymo_size_override" inherit_id="product.report_productlabel_dymo">
+            <xpath expr="//t[@t-set='table_style']" position="attributes">
+                <attribute name="t-value">'width:70mm !important;height:40mm !important;'</attribute>
+            </xpath>
+        </template>
+    </data>
+</odoo>

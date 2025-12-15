@@ -11,6 +11,7 @@
         'views/product_label_layout_views.xml',
         'views/product_label_layout_button_view.xml',
         'views/product_label_price_hide.xml',
+        'views/dymo_label_size_override.xml',
     ],
     'assets': {
         'web.assets_backend': [
