@@ -1,10 +1,11 @@
 {
     'name': 'Direct Print Product Labels',
-    'version': '1.0',
+    'version': '19.0.1.0.0',
     'summary': 'Adds a direct print button for product labels.',
     'description': 'This module adds a button to the product label wizard to render the report as HTML for browser printing.',
-    'author': 'Gemini',
-    'category': 'Inventory',
+    'author': 'Achieve Without Borders, Inc.',
+    'category': 'Product Management',
+    'license': "LGPL-3",
     'depends': ['web', 'product', 'stock'],
     'data': [
         'views/direct_print_actions.xml',
